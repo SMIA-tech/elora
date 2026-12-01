@@ -4,7 +4,7 @@
    copia en caché. Los iconos y el manifiesto usan cache-first.
    La caché se versiona por versión publicada y al activar se borran
    las cachés viejas. */
-var CACHE = "elora-v18-6";
+var CACHE = "elora-v20-0";
 var ESTATICOS = [
   "/elora/manifest.webmanifest",
   "/elora/icon-192.png",
