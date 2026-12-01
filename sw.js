@@ -1,10 +1,10 @@
-/* Elora — service worker (v18.5).
+/* Elora — service worker (v18.6).
    El documento HTML siempre se pide a la red (network-first): la página
    nunca debe servirse en caché vieja. Solo si la red falla se usa la
    copia en caché. Los iconos y el manifiesto usan cache-first.
    La caché se versiona por versión publicada y al activar se borran
    las cachés viejas. */
-var CACHE = "elora-v18-5";
+var CACHE = "elora-v18-6";
 var ESTATICOS = [
   "/elora/manifest.webmanifest",
   "/elora/icon-192.png",
