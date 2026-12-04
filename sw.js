@@ -4,12 +4,13 @@
    copia en caché. Los iconos y el manifiesto usan cache-first.
    La caché se versiona por versión publicada y al activar se borran
    las cachés viejas. */
-var CACHE = "elora-v21-7";
+var CACHE = "elora-v21-8";
 var ESTATICOS = [
   "/elora/manifest.webmanifest",
   "/elora/icon-192.png",
   "/elora/icon-512.png",
   "/elora/icon-180.png",
+  "/elora/en.html",
 ];
 
 self.addEventListener("install", function (event) {
@@ -52,7 +53,8 @@ function esDocumento(request) {
     request.mode === "navigate" ||
     request.destination === "document" ||
     url.pathname === "/elora/" ||
-    url.pathname === "/elora/index.html"
+    url.pathname === "/elora/index.html" ||
+    url.pathname === "/elora/en.html"
   );
 }
 
