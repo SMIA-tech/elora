@@ -1004,7 +1004,6 @@
           <div class="hero-cta">
             <a class="btn btn-acento" href="#niveles">Start Level 1</a>
             <a class="btn btn-ghost" href="#herramientas">Go to the tools</a>
-            <a class="btn btn-ghost" href="index.html" lang="es">Español</a>
           </div>
         </div>
         <div>
@@ -5893,7 +5892,7 @@
       <div class="wrap">
         Elora · Public Speaking in Play · 6-level path based on Toastmasters Pathways, deliberate practice (Ericsson), and the evidence cited in each section.<br />
         Made to train 5–10 minutes a day: the stage is built step by step.<br />
-        Elora EN v3.0 · 6 de diciembre de 2026.<br /><button type="button" class="btn-privacidad" data-privacidad>Privacy Policy</button>
+        Elora EN v3.1 · 6 de diciembre de 2026.<br /><button type="button" class="btn-privacidad" data-privacidad>Privacy Policy</button>
       </div>
     </footer>
 
@@ -8130,6 +8129,7 @@
       function addVocab(n){
         state.vocabPts += n; addXP(n); renderVocab();
       }
+      /* v3.1-inicio-numeros */
       function norm(s){
         return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['’]/g,"").replace(/[^a-zñ0-9\s]/g," ").replace(/\s+/g," ").trim();
       }
@@ -8137,19 +8137,27 @@
          ("33") while the target text has them as words
          ("thirty-three"). Without expanding them, the Evaluator
          marked as omitted words the student did say. Cardinals
-         0–100 are expanded on both sides before comparing; beyond
+         0–999 are expanded on both sides before comparing; beyond
          that range the digit stays as it is. "twenty-one" becomes
          "twenty one" through norm(), on both sides, so it matches
-         whether the recognizer writes the hyphen or the space. */
+         whether the recognizer writes the hyphen or the space.
+         v3.1: the range was 0–100; the recognizer wrote "333" for
+         "thirty-three" (reported live, 6 Dec 2026, "The thirty-three
+         thieves…", 58/100), so the range is now 0–999. */
       var NUMBERS_EN = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty","twenty-one","twenty-two","twenty-three","twenty-four","twenty-five","twenty-six","twenty-seven","twenty-eight","twenty-nine"];
       var TENS_EN = { 30:"thirty", 40:"forty", 50:"fifty", 60:"sixty", 70:"seventy", 80:"eighty", 90:"ninety" };
       function numberInWords(n){
-        if(n < 0 || n > 100 || Math.floor(n) !== n) return null;
+        if(n < 0 || n > 999 || Math.floor(n) !== n) return null;
         if(n <= 29) return NUMBERS_EN[n];
-        if(n === 100) return "one hundred";
-        var dec = Math.floor(n / 10) * 10, uni = n % 10;
-        if(uni === 0) return TENS_EN[dec];
-        return TENS_EN[dec] + "-" + NUMBERS_EN[uni];
+        if(n < 100){
+          var dec = Math.floor(n / 10) * 10, uni = n % 10;
+          if(uni === 0) return TENS_EN[dec];
+          return TENS_EN[dec] + "-" + NUMBERS_EN[uni];
+        }
+        var cent = Math.floor(n / 100), resto = n % 100;
+        var base = NUMBERS_EN[cent] + " hundred";
+        if(resto === 0) return base;
+        return base + " " + numberInWords(resto);
       }
       function expandNumbers(s){
         return String(s == null ? "" : s).replace(/\d+/g, function(d){
@@ -8157,6 +8165,7 @@
           return palabras === null ? d : palabras;
         });
       }
+      /* v3.1-fin-numeros */
       /* v3.0-EN: the browser's recognizer writes some English words
          differently from the text, and the Evaluator would mark as
          omitted words the student did say. Three small, deterministic
@@ -8662,8 +8671,19 @@
          "you're"/"youre" and "their"/"they're" already match after
          normalization — the trio below is for "their"/"there"/
          "theyre", which stay distinct. */
+      /* v3.1: "picked a peck" / "pick a pack" sound the same in fast
+         connected speech, and the recognizer picks the wrong
+         segmentation (reported live, 6 Dec 2026, Peter Piper:
+         "Pick-A-Pack" for "picked a peck"). The two pairs below
+         equate the phrases; no other preset uses these words.
+         Same day, Betty Botter: "butter" / "batter" is a real
+         minimal pair (one vowel, /ʌ/ vs /æ/) and with the soft
+         American T they sound the same at tongue-twister speed;
+         the recognizer wrote "batter's" for "butter's" twice live.
+         norm() drops the apostrophe, so the possessive pair is
+         written "butters" / "batters", like "theyre" / "youre". */
       /* v20.8-inicio-pares */
-      var PARES_CONFUSION = [["their", "there"], ["their", "theyre"], ["there", "theyre"], ["to", "too"], ["to", "two"], ["too", "two"], ["your", "youre"], ["here", "hear"], ["where", "wear"], ["right", "write"], ["know", "no"], ["sea", "see"], ["peace", "piece"], ["break", "brake"], ["bare", "bear"], ["wait", "weight"], ["night", "knight"], ["sale", "sail"], ["week", "weak"], ["whole", "hole"], ["allowed", "aloud"], ["new", "knew"], ["plain", "plane"], ["rain", "reign"], ["mail", "male"], ["principal", "principle"], ["cell", "sell"], ["stair", "stare"], ["weather", "whether"], ["aisle", "isle"]];
+      var PARES_CONFUSION = [["their", "there"], ["their", "theyre"], ["there", "theyre"], ["to", "too"], ["to", "two"], ["too", "two"], ["your", "youre"], ["here", "hear"], ["where", "wear"], ["right", "write"], ["know", "no"], ["sea", "see"], ["peace", "piece"], ["break", "brake"], ["bare", "bear"], ["wait", "weight"], ["night", "knight"], ["sale", "sail"], ["week", "weak"], ["whole", "hole"], ["allowed", "aloud"], ["new", "knew"], ["plain", "plane"], ["rain", "reign"], ["mail", "male"], ["principal", "principle"], ["cell", "sell"], ["stair", "stare"], ["weather", "whether"], ["aisle", "isle"], ["picked", "pick"], ["peck", "pack"], ["butter", "batter"], ["butters", "batters"]];
       var PAREJA = {};
       PARES_CONFUSION.forEach(function(par){
         PAREJA[par[0]] = par[1];
