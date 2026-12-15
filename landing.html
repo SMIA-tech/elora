@@ -546,14 +546,14 @@ footer .f-slogan{font-family:Georgia,serif; font-style:italic; color:var(--dorad
   <div class="wrap">
     <p class="kicker">Conoce a Elora</p>
     <h2 id="demo-title">Mira la academia por dentro.</h2>
-    <p class="lede">67 segundos con pantallas reales de Elora: una clase, el Medidor de oratoria y el plan Fundadores.</p>
+    <p class="lede">34 segundos para conocer la academia por dentro: sus niveles, sus herramientas y tu primera frase.</p>
     <div class="video-col">
-      <button type="button" class="facade" id="videoFacade" aria-label="Reproducir la demostración de Elora, 67 segundos">
-        <img src="redes/demo-cover.jpg" alt="Portada de la demostración de Elora: un escenario oscuro con un micrófono bajo el reflector" width="720" height="1280" loading="lazy">
-        <span class="play" aria-hidden="true"><span class="disc"></span><span>Ver la demostración · 1:07</span></span>
+      <button type="button" class="facade" id="videoFacade" aria-label="Reproducir la demostración de Elora, 34 segundos">
+        <img src="redes/demo-cover-nueva.jpg" alt="Portada de la demostración de Elora" width="720" height="1280" loading="lazy">
+        <span class="play" aria-hidden="true"><span class="disc"></span><span>Ver la demostración · 0:34</span></span>
       </button>
     </div>
-    <p class="proof">La voz que escuchas es <b>la voz de Elora</b>, la misma de los podcasts de la academia. Lo que ves es la academia real, no una maqueta.</p>
+    <p class="proof">Lo que ves es <b>la academia real</b>: sus niveles, sus herramientas y sus novedades, tal como la vas a encontrar al entrar.</p>
   </div>
 </section>
 
@@ -690,14 +690,16 @@ footer .f-slogan{font-family:Georgia,serif; font-style:italic; color:var(--dorad
   var facade = document.getElementById("videoFacade");
   if(facade){
     facade.addEventListener("click", function(){
-      var frame = document.createElement("iframe");
-      frame.className = "video-frame";
-      frame.src = "https://www.youtube.com/embed/U_c-xaRCmGE?autoplay=1&rel=0";
-      frame.title = "Demostración de Elora";
-      frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-      frame.allowFullscreen = true;
-      facade.replaceWith(frame);
-      frame.focus();
+      var video = document.createElement("video");
+      video.className = "video-frame";
+      video.src = "redes/demo-elora-nuevo.mp4";
+      video.poster = "redes/demo-cover-nueva.jpg";
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.title = "Demostración de Elora";
+      facade.replaceWith(video);
+      video.focus();
     });
   }
 
