@@ -809,7 +809,7 @@
     .novedad-bloqueo p:last-child{ margin-bottom:0; }
     .novedad-bloqueo b{ color:var(--red); }
 
-    /* v21.31 / EN v3.18: botón «Leer Discurso» al final de la lección
+    /* v21.31 / EN v3.19: botón «Leer Discurso» al final de la lección
        y espacio propio de lectura del discurso. */
     .discurso-cta{ margin-top:16px; padding-top:14px; border-top:1px solid var(--line); }
     .discurso-cta p{ margin:0 0 10px; color:var(--ink-soft); }
@@ -5982,7 +5982,7 @@
       <div class="wrap">
         Elora · Public Speaking in Play · 6-level path based on Toastmasters Pathways, deliberate practice (Ericsson), and the evidence cited in each section.<br />
         Made to train 5–10 minutes a day: the stage is built step by step.<br />
-        Elora EN v3.18 · December 15, 2026.<br /><button type="button" class="btn-privacidad" data-privacidad>Privacy Policy</button>
+        Elora EN v3.19 · December 15, 2026.<br /><button type="button" class="btn-privacidad" data-privacidad>Privacy Policy</button>
       </div>
     </footer>
 
@@ -10473,7 +10473,7 @@
          El mensaje global #novedadesVacio solo aparece si no queda
          ninguna tarjeta visible. */
 
-      /* ---------- Lector de discursos (v21.31 / EN v3.18) ----------
+      /* ---------- Lector de discursos (v21.31 / EN v3.19) ----------
          Botón al final de la lección de cada pieza de Discursos
          destacados; abre el discurso en un espacio propio de
          lectura. El botón vive dentro del cuerpo de la pieza, así
@@ -13389,7 +13389,7 @@
     })();
     </script>
   
-    <!-- PayPal en dólares (EN v3.18, 15 dic 2026): botones para
+    <!-- PayPal en dólares (EN v3.19, 15 dic 2026): botones para
          Fundadores US$8.50 y Anual US$14. Al aprobar el
          comprador, la página manda {orderId, correo, plan} al
          Worker (/paypal-capturar), que verifica y captura la orden
@@ -13437,7 +13437,11 @@
               });
             },
             onError: function(){
-              estado(plan, "PayPal could not complete the payment. No charge was made; please try again.");
+              if(!(typeof currentUser !== "undefined" && currentUser && currentUser.email)){
+                estado(plan, "Sign in to Elora first, so your access activates on your account. Then press the PayPal button again.");
+              } else {
+                estado(plan, "PayPal could not complete the payment. No charge was made; please try again.");
+              }
             }
           }).render(contenedor);
         }
