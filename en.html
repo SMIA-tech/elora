@@ -808,6 +808,30 @@
     .novedad-bloqueo p{ margin:0 0 8px; }
     .novedad-bloqueo p:last-child{ margin-bottom:0; }
     .novedad-bloqueo b{ color:var(--red); }
+
+    /* v21.31 / EN v3.17: botón «Leer Discurso» al final de la lección
+       y espacio propio de lectura del discurso. */
+    .discurso-cta{ margin-top:16px; padding-top:14px; border-top:1px solid var(--line); }
+    .discurso-cta p{ margin:0 0 10px; color:var(--ink-soft); }
+    .btn-leer-discurso{ min-height:48px; padding:12px 22px; font-size:1rem; }
+    .lector-discurso{ position:fixed; inset:0; z-index:120; background:var(--bg); overflow-y:auto; }
+    .lector-discurso[hidden]{ display:none; }
+    .lector-barra{ position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:12px 16px; background:var(--panel); border-bottom:1px solid var(--line); }
+    .lector-barra .lector-acciones{ display:flex; gap:8px; align-items:center; }
+    .lector-barra button{ min-height:44px; }
+    .lector-letra button{ min-width:48px; font-weight:800; }
+    .lector-cuerpo{ max-width:720px; margin:0 auto; padding:28px 20px 64px; }
+    .lector-kicker{ color:var(--dorado); font-weight:800; letter-spacing:.04em; text-transform:uppercase; font-size:.82rem; margin:0 0 8px; }
+    .lector-cuerpo h2{ margin:0 0 6px; font-size:1.9rem; line-height:1.2; }
+    .lector-autor{ color:var(--ink-soft); margin:0 0 4px; font-size:1.05rem; }
+    .lector-contexto{ color:var(--ink-soft); margin:0 0 22px; }
+    .lector-texto{ font-family:Georgia,'Times New Roman',serif; font-size:1.13rem; line-height:1.75; color:var(--ink); }
+    .lector-texto p{ margin:0 0 1.1em; }
+    .lector-texto blockquote{ margin:0 0 1.1em; padding:6px 0 6px 18px; border-left:4px solid var(--acento); font-style:italic; }
+    .lector-fuente{ margin-top:30px; padding-top:16px; border-top:1px solid var(--line); color:var(--ink-soft); font-size:.95rem; }
+    .lector-fuente a{ color:var(--acento-fuerte); }
+    .lector-volver-final{ margin-top:26px; }
+    body.lector-abierto{ overflow:hidden; }
     </style>
     <style id="v21-11-d">
     /* v21.11-D (puntos 20-27): experiencia de usuario. Modo oscuro fijo:
@@ -5931,13 +5955,32 @@
         <h3>Changes to this policy</h3>
         <p>If this policy changes, the new version will appear here. Last updated: November 30, 2026.</p>
       </section>
+
+    <section class="lector-discurso" id="lectorDiscurso" hidden role="dialog" aria-modal="true" aria-labelledby="lectorTitulo">
+      <div class="lector-barra">
+        <button type="button" class="btn btn-line" data-lector-volver>&larr; Back to Updates</button>
+        <div class="lector-acciones lector-letra" role="group" aria-label="Text size">
+          <button type="button" class="btn btn-line" data-lector-letra="-1" aria-label="Decrease text size">A-</button>
+          <button type="button" class="btn btn-line" data-lector-letra="1" aria-label="Increase text size">A+</button>
+        </div>
+      </div>
+      <div class="lector-cuerpo">
+        <p class="lector-kicker">Great speeches</p>
+        <h2 id="lectorTitulo" tabindex="-1"></h2>
+        <p class="lector-autor" id="lectorAutor"></p>
+        <p class="lector-contexto" id="lectorContexto"></p>
+        <div class="lector-texto" id="lectorTexto"></div>
+        <div class="lector-fuente" id="lectorFuente"></div>
+        <div class="lector-volver-final"><button type="button" class="btn btn-acento" data-lector-volver>Back to Updates</button></div>
+      </div>
+    </section>
     </main>
 
     <footer>
       <div class="wrap">
         Elora · Public Speaking in Play · 6-level path based on Toastmasters Pathways, deliberate practice (Ericsson), and the evidence cited in each section.<br />
         Made to train 5–10 minutes a day: the stage is built step by step.<br />
-        Elora EN v3.16 · December 14, 2026.<br /><button type="button" class="btn-privacidad" data-privacidad>Privacy Policy</button>
+        Elora EN v3.17 · December 15, 2026.<br /><button type="button" class="btn-privacidad" data-privacidad>Privacy Policy</button>
       </div>
     </footer>
 
@@ -10427,7 +10470,94 @@
          el bloqueo (una tarjeta bloqueada sigue mostrando su aviso).
          El mensaje global #novedadesVacio solo aparece si no queda
          ninguna tarjeta visible. */
+
+      /* ---------- Lector de discursos (v21.31 / EN v3.17) ----------
+         Botón al final de la lección de cada pieza de Discursos
+         destacados; abre el discurso en un espacio propio de
+         lectura. El botón vive dentro del cuerpo de la pieza, así
+         que sin acceso activo queda oculto tras el bloqueo, igual
+         que la lección. */
+      var DISCURSOS_LECTOR = {"garciaMarquez": {"titulo": "The Solitude of Latin America", "autor": "Gabriel García Márquez", "contexto": "Nobel Prize in Literature acceptance speech, Stockholm, December 8, 1982 · Key passages and link to the full text", "html": "<p>This speech is a copyrighted work, so Elora does not reproduce the full text here. In this space you will find the key passages quoted in the lesson, and at the end the link to the official Nobel Prize website, where you can read the whole speech as it was delivered.</p><blockquote>\"This, my friends, is the crux of our solitude.\"</blockquote><blockquote>\"This, my friends, is the very scale of our solitude.\"</blockquote><blockquote>\"I dare to think that it is this outsized reality, and not just its literary expression, that has deserved the attention of the Swedish Academy of Letters.\"</blockquote><p>And the closing image everyone remembers: a world where the races condemned to one hundred years of solitude have, at last and forever, a second opportunity on earth.</p><p><a href=\"https://www.nobelprize.org/prizes/literature/1982/marquez/lecture/\" target=\"_blank\" rel=\"noopener\">Read the full speech on the official Nobel Prize website</a></p>", "fuenteHtml": "Quoted passages from the speech \"The Solitude of Latin America\" (1982). Full text on the <a href=\"https://www.nobelprize.org/prizes/literature/1982/marquez/lecture/\" target=\"_blank\" rel=\"noopener\">official Nobel Prize website</a>."}};
+      var lectorUltimoBoton = null;
+      var lectorLetra = 1.13;
+      function claveDiscursoDeTarjeta(card){
+        if(!card || card.getAttribute("data-categoria") !== "Featured speeches") return null;
+        var id = card.id || "";
+        var titulo = ((card.querySelector("h3") || {}).textContent || "").toLowerCase();
+        if(id.indexOf("angostura") !== -1 || titulo.indexOf("angostura") !== -1) return "angostura";
+        if(id.indexOf("marti") !== -1 || titulo.indexOf("martí") !== -1 || titulo.indexOf("nuestra américa") !== -1 || titulo.indexOf("nuestra america") !== -1) return "marti";
+        if(id.indexOf("garcia-marquez") !== -1 || titulo.indexOf("garcía márquez") !== -1 || titulo.indexOf("garcia marquez") !== -1) return "garciaMarquez";
+        return null;
+      }
+      function agregarBotonesDiscurso(){
+        $$(".novedad-card").forEach(function(card){
+          var clave = claveDiscursoDeTarjeta(card);
+          if(!clave || !DISCURSOS_LECTOR[clave]) return;
+          var cuerpo = card.querySelector(".novedad-cuerpo");
+          if(!cuerpo || cuerpo.querySelector("[data-leer-discurso]")) return;
+          var caja = document.createElement("div");
+          caja.className = "discurso-cta";
+          var p = document.createElement("p");
+          p.textContent = clave === "garciaMarquez" ? "You have read the lesson. Now enter the speech reading space: its key passages and the link to the full text." : "You have read the lesson. Now read the speech in its own reading space.";
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "btn btn-acento btn-leer-discurso";
+          b.textContent = "Read the speech";
+          b.setAttribute("data-leer-discurso", clave);
+          b.setAttribute("aria-haspopup", "dialog");
+          caja.appendChild(p); caja.appendChild(b);
+          cuerpo.appendChild(caja);
+        });
+      }
+      function abrirLectorDiscurso(clave, boton){
+        var d = DISCURSOS_LECTOR[clave];
+        var lector = document.getElementById("lectorDiscurso");
+        if(!d || !lector) return;
+        /* Solo con acceso activo: si la tarjeta sigue bloqueada, el
+           discurso no se abre. */
+        var card = boton ? boton.closest(".novedad-card") : null;
+        if(card && card.classList.contains("locked")) return;
+        lectorUltimoBoton = boton || null;
+        document.getElementById("lectorTitulo").textContent = d.titulo;
+        document.getElementById("lectorAutor").textContent = d.autor;
+        document.getElementById("lectorContexto").textContent = d.contexto;
+        var texto = document.getElementById("lectorTexto");
+        texto.innerHTML = d.html;
+        texto.style.fontSize = lectorLetra + "rem";
+        document.getElementById("lectorFuente").innerHTML = d.fuenteHtml;
+        lector.hidden = false;
+        lector.scrollTop = 0;
+        document.body.classList.add("lector-abierto");
+        document.getElementById("lectorTitulo").focus();
+      }
+      function cerrarLectorDiscurso(){
+        var lector = document.getElementById("lectorDiscurso");
+        if(!lector || lector.hidden) return;
+        lector.hidden = true;
+        document.body.classList.remove("lector-abierto");
+        if(lectorUltimoBoton) lectorUltimoBoton.focus();
+      }
+      document.addEventListener("click", function(ev){
+        var b = ev.target.closest ? ev.target.closest("[data-leer-discurso]") : null;
+        if(b){ abrirLectorDiscurso(b.getAttribute("data-leer-discurso"), b); return; }
+        if(ev.target.closest && ev.target.closest("[data-lector-volver]")){ cerrarLectorDiscurso(); return; }
+        var lb = ev.target.closest ? ev.target.closest("[data-lector-letra]") : null;
+        if(lb){
+          lectorLetra = Math.min(1.5, Math.max(0.95, lectorLetra + 0.08 * parseInt(lb.getAttribute("data-lector-letra"), 10)));
+          var texto = document.getElementById("lectorTexto");
+          if(texto) texto.style.fontSize = lectorLetra + "rem";
+        }
+      });
+      document.addEventListener("keydown", function(ev){
+        if(ev.key === "Escape") cerrarLectorDiscurso();
+      });
+      if(document.readyState === "loading"){
+        document.addEventListener("DOMContentLoaded", agregarBotonesDiscurso);
+      } else {
+        agregarBotonesDiscurso();
+      }
       function filtrarNovedades(cat){
+        agregarBotonesDiscurso();
         document.querySelectorAll("[data-nov-filtro]").forEach(function(b){
           b.setAttribute("aria-pressed", b.getAttribute("data-nov-filtro") === cat ? "true" : "false");
         });
