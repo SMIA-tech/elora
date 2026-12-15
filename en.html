@@ -809,7 +809,7 @@
     .novedad-bloqueo p:last-child{ margin-bottom:0; }
     .novedad-bloqueo b{ color:var(--red); }
 
-    /* v21.31 / EN v3.17: botón «Leer Discurso» al final de la lección
+    /* v21.31 / EN v3.18: botón «Leer Discurso» al final de la lección
        y espacio propio de lectura del discurso. */
     .discurso-cta{ margin-top:16px; padding-top:14px; border-top:1px solid var(--line); }
     .discurso-cta p{ margin:0 0 10px; color:var(--ink-soft); }
@@ -980,8 +980,8 @@
         <section class="sb-sec" aria-label="Access and plans">
           <h2 class="sb-sec-title">Access · Plans</h2>
           <p class="sb-text">Level 1 free and open. Levels 2 to 6 unlock with annual access.</p>
-          <a class="sb-plan" href="https://checkout.wompi.co/l/oKadhd" target="_blank" rel="noopener"><b>Founders · US$8.50</b> <span>The first year · only the first 100</span> <span class="sb-cupos" id="cuposFundadores"></span></a>
-          <a class="sb-plan" href="https://checkout.wompi.co/l/7RiPAN" target="_blank" rel="noopener"><b>Annual · US$14</b> <span>Access for one year to all 6 levels</span></a>
+          <a class="sb-plan" href="#acceso"><b>Founders · US$8.50</b> <span>The first year · only the first 100</span> <span class="sb-cupos" id="cuposFundadores"></span></a>
+          <a class="sb-plan" href="#acceso"><b>Annual · US$14</b> <span>Access for one year to all 6 levels</span></a>
           <div class="sb-actions">
             <a class="btn btn-line" href="#acceso">See the plans in detail</a>
           </div>
@@ -5912,20 +5912,22 @@
             <p class="price">US$8.50 <small>the first year</small></p>
             <p>Only for Elora’s first 100 founders: access for one year to all 6 complete levels (Level 1 is already free). On renewal, you pay US$14 per year.</p>
             <p class="cupos-vivos" id="cuposFundadoresTarjeta"></p>
-            <a class="btn btn-acento" href="https://checkout.wompi.co/l/oKadhd" target="_blank" rel="noopener">Become a founder — US$8.50 the first year</a>
-            <p class="pago-aviso">Pressing a button takes you out of Elora to Wompi's secure payment page: The charge is made in Colombian pesos: COP 30,000 (about US$8.50) the first year.</p>
+            <div class="paypal-btn" id="paypalFundadores" data-plan="fundadores" data-monto="8.50"></div>
+            <p class="pago-aviso">Pay securely with PayPal in US dollars: US$8.50 the first year. Sign in to Elora first, so your access activates on your account.</p>
+            <p class="paypal-estado" id="paypalEstadoFundadores" role="status"></p>
           </article>
           <article class="card price-card">
             <span class="tag">Annual plan</span>
             <h3>Annual access</h3>
             <p class="price">US$14 <small>per year</small></p>
             <p>Access for one year to Elora’s 6 levels (Level 1 is already free): the complete training path, tracking of your progress ("Your progress"), the Meter’s precise mode, and the locked What’s New pieces, plus the Academy modules (Obama's strategies, The audience, and Body language). The Gym (the 6 games) is free to try without an account.</p>
-            <a class="btn btn-red" href="https://checkout.wompi.co/l/7RiPAN" target="_blank" rel="noopener">Annual access — US$14</a>
-            <p class="pago-aviso">Pressing a button takes you out of Elora to Wompi's secure payment page: The charge is made in Colombian pesos: COP 49,000 (about US$14) per year.</p>
+            <div class="paypal-btn" id="paypalAnual" data-plan="anual" data-monto="14.00"></div>
+            <p class="pago-aviso">Pay securely with PayPal in US dollars: US$14 per year. Sign in to Elora first, so your access activates on your account.</p>
+            <p class="paypal-estado" id="paypalEstadoAnual" role="status"></p>
           </article>
         </div>
         <div class="note">
-          <b>How your access activates:</b> Pressing a button takes you out of Elora to Wompi's secure payment page: the charge is made in Colombian pesos: COP 30,000 (about US$8.50) the first year, then COP 49,000 (about US$14) per year. Once your payment is confirmed, your access will activate automatically for one year. Make sure you use the same email address for your account and for payment. Your access includes all 6 levels, tracking of your progress, the Meter’s precise mode, and the locked What’s New pieces. The Gym (the 6 games) is free to try without an account. On renewal, you pay US$14 per year. You can check your status and expiry date in "Your account". If your access expires, you return to free Level 1 and your progress is kept: only levels 2 to 6, "Your progress", and the locked What’s New pieces lock again. Renew whenever you want and pick up where you left off. If you just paid: we are verifying your payment. Once confirmed, you will have access to the content in your subscription. If your access still doesn’t appear, write to eloracontactme@gmail.com with your account email and the payment date.
+          <b>How your access activates:</b> You pay with PayPal in US dollars: US$8.50 the first year for founders, then US$14 per year. Sign in to Elora before paying, so your access activates automatically on your account for one year as soon as PayPal confirms your payment. Your access includes all 6 levels, tracking of your progress, the Meter’s precise mode, and the locked What’s New pieces. The Gym (the 6 games) is free to try without an account. On renewal, you pay US$14 per year. You can check your status and expiry date in "Your account". If your access expires, you return to free Level 1 and your progress is kept: only levels 2 to 6, "Your progress", and the locked What’s New pieces lock again. Renew whenever you want and pick up where you left off. If you just paid: we are verifying your payment. Once confirmed, you will have access to the content in your subscription. If your access still doesn’t appear, write to eloracontactme@gmail.com with your account email and the payment date.
         </div>
         <p class="nota-instalar">You can install Elora as an app on your phone from the browser menu: Add to home screen.</p>
       </section>
@@ -5945,7 +5947,7 @@
         <p>When you record with precise recording, Elora also reads the content of what you said to give you back its reading. Your transcript is not saved: it is only shown on your screen and is deleted when you restart the exercise.</p>
         <p><b>Browser mode and the Diction Evaluator:</b> your voice is processed with your browser's speech recognition. Elora neither receives nor stores that audio.</p>
         <h3>Who is involved</h3>
-        <p>Elora works with three external services: Google Firebase (accounts and database), AssemblyAI (voice transcription for precise mode) and Wompi (payments). Each one handles data according to its own policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>, <a href="https://www.assemblyai.com/legal/privacy-policy" target="_blank" rel="noopener">AssemblyAI Privacy Policy</a> and <a href="https://www.wompi.co/es/co/tratamiento-datos-personales" target="_blank" rel="noopener">Wompi Personal Data Processing Policy</a>.</p>
+        <p>Elora works with three external services: Google Firebase (accounts and database), AssemblyAI (voice transcription for precise mode) and PayPal (payments). Each one handles data according to its own policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>, <a href="https://www.assemblyai.com/legal/privacy-policy" target="_blank" rel="noopener">AssemblyAI Privacy Policy</a> and <a href="https://www.paypal.com/us/legalhub/privacy-full" target="_blank" rel="noopener">PayPal Privacy Statement</a>.</p>
         <h3>How long data is kept</h3>
         <p>Your data is kept while your account is active. If you ask for your account to be deleted, your profile and your progress are deleted too.</p>
         <h3>How we protect your data</h3>
@@ -5980,7 +5982,7 @@
       <div class="wrap">
         Elora · Public Speaking in Play · 6-level path based on Toastmasters Pathways, deliberate practice (Ericsson), and the evidence cited in each section.<br />
         Made to train 5–10 minutes a day: the stage is built step by step.<br />
-        Elora EN v3.17 · December 15, 2026.<br /><button type="button" class="btn-privacidad" data-privacidad>Privacy Policy</button>
+        Elora EN v3.18 · December 15, 2026.<br /><button type="button" class="btn-privacidad" data-privacidad>Privacy Policy</button>
       </div>
     </footer>
 
@@ -10471,7 +10473,7 @@
          El mensaje global #novedadesVacio solo aparece si no queda
          ninguna tarjeta visible. */
 
-      /* ---------- Lector de discursos (v21.31 / EN v3.17) ----------
+      /* ---------- Lector de discursos (v21.31 / EN v3.18) ----------
          Botón al final de la lección de cada pieza de Discursos
          destacados; abre el discurso en un espacio propio de
          lectura. El botón vive dentro del cuerpo de la pieza, así
@@ -11642,7 +11644,7 @@
            logging in). The links open in a new tab, so this listener
            never blocks the navigation. */
         document.addEventListener("click", function(ev){
-          var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="checkout.wompi.co"]') : null;
+          var a = ev.target && ev.target.closest ? ev.target.closest('.paypal-btn') : null;
           if(!a) return;
           marcarActivacionEsperada();
           /* Re-arm only when no re-check is pending for this user: a
@@ -13385,6 +13387,68 @@
         });
       }
     })();
+    </script>
+  
+    <!-- PayPal en dólares (EN v3.18, 15 dic 2026): botones para
+         Fundadores US$8.50 y Anual US$14. Al aprobar el
+         comprador, la página manda {orderId, correo, plan} al
+         Worker (/paypal-capturar), que verifica y captura la orden
+         con PayPal y activa el acceso. El Client ID es público. -->
+    <script src="https://www.paypal.com/sdk/js?client-id=BAAfATH0HqKdhBQ_B7wPBiYwxZYO_YTI4ahxVStXg_E6Nm4CPzLhstKlZvJFz8DGK9UJMherHtmd_A350M&currency=USD&intent=capture"></script>
+    <script>
+      (function(){
+        function estado(plan, texto){
+          var el = document.getElementById(plan === "fundadores" ? "paypalEstadoFundadores" : "paypalEstadoAnual");
+          if(el) el.textContent = texto;
+        }
+        function montar(contenedor){
+          if(!window.paypal || !contenedor) return;
+          var plan = contenedor.getAttribute("data-plan");
+          var monto = contenedor.getAttribute("data-monto");
+          window.paypal.Buttons({
+            style: { layout: "vertical", shape: "pill", label: "pay" },
+            createOrder: function(data, actions){
+              if(!(typeof currentUser !== "undefined" && currentUser && currentUser.email)){
+                estado(plan, "Sign in to Elora first, so your access activates on your account. Then press the PayPal button again.");
+                return Promise.reject(new Error("sin sesion"));
+              }
+              return actions.order.create({
+                purchase_units: [{
+                  description: plan === "fundadores" ? "Elora Founders Plan, first year" : "Elora Annual Access, one year",
+                  amount: { currency_code: "USD", value: monto }
+                }]
+              });
+            },
+            onApprove: function(data){
+              estado(plan, "Payment approved. Activating your access…");
+              return fetch((window.ELORA_WORKER_URL || "") + "/paypal-capturar", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ orderId: data.orderID, correo: currentUser.email, plan: plan })
+              }).then(function(r){ return r.json(); }).then(function(r){
+                if(r && r.activado){
+                  estado(plan, "Your access is active for one year. Welcome to Elora!");
+                  if(typeof programarRecheckAcceso === "function") programarRecheckAcceso();
+                } else {
+                  estado(plan, "Your payment went through, but activation needs a hand. Write to eloracontactme@gmail.com with your account email and we will activate it.");
+                }
+              }).catch(function(){
+                estado(plan, "Your payment went through, but we could not confirm activation. Write to eloracontactme@gmail.com with your account email and we will activate it.");
+              });
+            },
+            onError: function(){
+              estado(plan, "PayPal could not complete the payment. No charge was made; please try again.");
+            }
+          }).render(contenedor);
+        }
+        if(window.paypal){
+          montar(document.getElementById("paypalFundadores"));
+          montar(document.getElementById("paypalAnual"));
+        } else {
+          estado("fundadores", "PayPal checkout is being set up. Please try again in a few minutes, or write to eloracontactme@gmail.com.");
+          estado("anual", "PayPal checkout is being set up. Please try again in a few minutes, or write to eloracontactme@gmail.com.");
+        }
+      })();
     </script>
   </body>
 </html>
